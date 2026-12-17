@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Průvodce pro Android. Pěší trasy, mapy se zastávkami a výklad k místům, kolem kterých procházíte.">
+  <title>Průvodce pro Android</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.6 system-ui, sans-serif;
+      color: #182b25;
+      background: #f7f5eb;
+      --ink: #14392d;
+      --green: #245442;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(100% - 2.5rem, 67rem); margin-inline: auto; }
+    header {
+      padding-block: 1.1rem;
+      border-bottom: 1px solid #d5dad0;
+      font-weight: 750;
+      letter-spacing: .04em;
+    }
+    header a { color: var(--ink); text-decoration: none; }
+    .pilot { margin-block: 1rem 0; padding: .6rem 1rem; background: #f8e6ab; border-radius: .6rem; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr .8fr;
+      gap: clamp(2rem, 7vw, 6rem);
+      align-items: center;
+      padding-block: clamp(2.5rem, 8vw, 6rem);
+    }
+    .platform {
+      margin: 0;
+      font-size: .82rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+    h1, h2 { font-family: Georgia, serif; color: var(--ink); line-height: 1.05; }
+    h1 { margin: .55rem 0 1.15rem; font-size: clamp(2.7rem, 7vw, 5.25rem); letter-spacing: -.05em; }
+    h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    .intro { max-width: 39ch; font-size: clamp(1.07rem, 2vw, 1.25rem); }
+    .release { margin-top: 1.5rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.25rem;
+      padding: .65rem 1.1rem;
+      border-radius: .6rem;
+      background: var(--ink);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { background: var(--green); }
+    :focus-visible { outline: 3px solid #945128; outline-offset: 4px; }
+    .version { margin: .4rem 0 0; color: #40564c; font-size: .92rem; }
+    .map {
+      position: relative;
+      overflow: hidden;
+      min-height: 25rem;
+      border-radius: 2rem;
+      background:
+        radial-gradient(ellipse at 92% 9%, #adc9a6 0 24%, transparent 25%),
+        radial-gradient(ellipse at 2% 94%, #bfd3ad 0 23%, transparent 24%),
+        repeating-linear-gradient(23deg, transparent 0 3.9rem, #faf6df 4rem 4.7rem, transparent 4.8rem 6.8rem),
+        repeating-linear-gradient(111deg, #dce5ca 0 2.9rem, #f8f2d8 3rem 3.65rem, #d0dcbd 3.75rem 5.8rem);
+    }
+    .path {
+      position: absolute;
+      inset: 20% 25% 24% 29%;
+      border: solid var(--green);
+      border-width: 0 .45rem .45rem 0;
+      border-radius: 0 0 4rem 0;
+      transform: rotate(-17deg);
+    }
+    .path::before, .path::after {
+      content: '';
+      position: absolute;
+      width: 1.15rem;
+      height: 1.15rem;
+      border: .22rem solid white;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 .12rem var(--green);
+    }
+    .path::before { bottom: -.78rem; left: -.5rem; }
+    .path::after { top: -.5rem; right: -.78rem; background: #bc6541; }
+    .install { border-top: 1px solid #d5dad0; padding-block: 2rem 3rem; }
+    ol { max-width: 65ch; margin-block: 0; padding-inline-start: 1.3rem; }
+    li { padding-inline-start: .3rem; margin-block: .45rem; }
+    @media (max-width: 43rem) {
+      .hero { grid-template-columns: 1fr; gap: 1.6rem; }
+      .map { min-height: 10rem; border-radius: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a href="#title">Průvodce</a></div></header>
+  <main class="wrap">
+    <p class="pilot" id="pilot" hidden>Interní pilot · pracovní náhled</p>
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="platform">Aplikace pro Android</p>
+        <h1 id="title">Město krok<br>za krokem</h1>
+        <p class="intro">Vyberte si pěší trasu, sledujte zastávky na mapě a poslechněte si výklad o místech, kolem kterých procházíte.</p>
+        <div class="release" aria-live="polite">
+          <a class="button" id="download" download hidden>Stáhnout APK</a>
+          <p class="version" id="version">Veřejné vydání zatím není k dispozici.</p>
+        </div>
+      </div>
+      <div class="map" aria-hidden="true"><div class="path"></div></div>
+    </section>
+    <section class="install" aria-labelledby="install-title">
+      <h2 id="install-title">Jak nainstalovat Průvodce</h2>
+      <ol>
+        <li>Na telefonu s Androidem stáhněte APK a otevřete ho ze seznamu stažených souborů.</li>
+        <li>Pokud se Android zeptá, otevřete Nastavení a povolte instalaci pro aplikaci, ze které soubor otevíráte.</li>
+        <li>Klepněte na <strong>Instalovat</strong> a pak na <strong>Otevřít</strong>. Povolení instalace z tohoto zdroje můžete v Nastavení zase vypnout.</li>
+      </ol>
+    </section>
+  </main>
+  <!-- LOCAL_PREVIEW_DATA -->
+  <script>
+    const download = document.querySelector('#download')
+    const versionLabel = document.querySelector('#version')
+
+    function showDownload(release, href) {
+      const size = new Intl.NumberFormat('cs', { maximumFractionDigits: 1 }).format(release.size_bytes / 1e6)
+      download.href = href
+      download.hidden = false
+      versionLabel.textContent = `Verze ${release.version_name} · ${size} MB`
+    }
+
+    async function loadPublicRelease() {
+      if (location.protocol === 'file:') return
+
+      try {
+        const response = await fetch('./release.json', { cache: 'no-store', redirect: 'error' })
+        if (!response.ok) throw new Error('Manifest není k dispozici')
+        const release = await response.json()
+        if (release.channel === 'public' && release.approved === true &&
+            typeof release.version_name === 'string' &&
+            /^\d+\.\d+\.\d+$/.test(release.version_name) &&
+            Number.isSafeInteger(release.size_bytes) && release.size_bytes > 0) {
+          showDownload(release, `./releases/Pruvodce-${release.version_name}.apk`)
+        }
+      } catch {
+        versionLabel.textContent = 'Dostupnost vydání se nepodařilo ověřit. Zkuste stránku načíst znovu.'
+      }
+    }
+
+    const preview = document.querySelector('#local-preview-data')
+    if (location.protocol === 'file:' && preview) {
+      const release = JSON.parse(preview.textContent)
+      document.querySelector('#pilot').hidden = false
+      download.textContent = 'Stáhnout pilotní APK'
+      showDownload(release, release.href)
+    } else {
+      loadPublicRelease()
+    }
+  </script>
+</body>
+</html>
